@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Do & Make Memory Game</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <h1>
+        🧠 Do & Make
+        <span>Memory Game</span>
+    </h1>
+
+    <div class="top-info">
+
+        <div class="info">
+            <i class="fa-solid fa-clock"></i>
+            <span id="timer">00:00</span>
+        </div>
+
+        <div class="info">
+            <i class="fa-solid fa-arrow-pointer"></i>
+            <span id="moves">0</span>
+            Moves
+        </div>
+
+    </div>
+
+    <div class="game-board" id="gameBoard"></div>
+
+    <button id="restart">
+        <i class="fa-solid fa-rotate-right"></i>
+        Restart Game
+    </button>
+
+</div>
+
+<div id="winModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>🎉 Congratulations!</h2>
+
+        <p>You matched all the cards!</p>
+
+        <p>
+            Time:
+            <strong id="finalTime"></strong>
+        </p>
+
+        <p>
+            Moves:
+            <strong id="finalMoves"></strong>
+        </p>
+
+        <button id="playAgain">
+            Play Again
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,311 @@
+/*=========================
+    GENERAL
+=========================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow-x:hidden;
+    color:#fff;
+}
+
+.background{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top,#60a5fa33,transparent 60%),
+    radial-gradient(circle at bottom,#38bdf833,transparent 60%);
+    z-index:-1;
+}
+
+.container{
+    width:95%;
+    max-width:1200px;
+    text-align:center;
+    padding:40px;
+}
+
+h1{
+    font-size:50px;
+    margin-bottom:30px;
+    font-weight:700;
+}
+
+h1 span{
+    display:block;
+    font-size:22px;
+    color:#cbd5e1;
+    margin-top:8px;
+}
+
+/*=========================
+    INFO
+=========================*/
+
+.top-info{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+}
+
+.info{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+    padding:15px 30px;
+    border-radius:18px;
+    font-size:20px;
+    font-weight:600;
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+/*=========================
+    BOARD
+=========================*/
+
+.game-board{
+    display:grid;
+    grid-template-columns:repeat(4,180px);
+    gap:22px;
+    justify-content:center;
+    perspective:1200px;
+}
+
+/*=========================
+    CARD
+=========================*/
+
+.card{
+    width:180px;
+    height:220px;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:.6s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.card.flip{
+    transform:rotateY(180deg);
+}
+
+.card.flip:hover{
+    transform:rotateY(180deg) scale(1.05);
+}
+
+.card-face{
+    position:absolute;
+    inset:0;
+    border-radius:20px;
+    overflow:hidden;
+    backface-visibility:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.front{
+    background:linear-gradient(135deg,#38bdf8,#2563eb);
+    font-size:70px;
+    font-weight:bold;
+}
+
+.back{
+    transform:rotateY(180deg);
+    background:white;
+    display:flex;
+    flex-direction:column;
+}
+
+.back img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+}
+
+.back span{
+    padding:10px;
+    color:#111827;
+    font-weight:700;
+    font-size:17px;
+}
+
+/*=========================
+    MATCH
+=========================*/
+
+.card.matched{
+    animation:match .7s;
+}
+
+@keyframes match{
+
+0%{
+transform:rotateY(180deg) scale(1);
+}
+
+50%{
+transform:rotateY(180deg) scale(1.12);
+}
+
+100%{
+transform:rotateY(180deg) scale(1);
+}
+
+}
+
+/*=========================
+    BUTTON
+=========================*/
+
+button{
+
+margin-top:35px;
+padding:15px 40px;
+border:none;
+border-radius:15px;
+background:#38bdf8;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+font-weight:600;
+
+}
+
+button:hover{
+
+background:#0ea5e9;
+transform:translateY(-3px);
+
+}
+
+/*=========================
+    MODAL
+=========================*/
+
+.modal{
+
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.7);
+display:none;
+justify-content:center;
+align-items:center;
+
+}
+
+.modal.active{
+
+display:flex;
+
+}
+
+.modal-content{
+
+background:white;
+color:#111827;
+padding:40px;
+border-radius:20px;
+text-align:center;
+width:90%;
+max-width:420px;
+animation:popup .5s;
+
+}
+
+@keyframes popup{
+
+from{
+
+transform:scale(.5);
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+opacity:1;
+
+}
+
+}
+
+.modal h2{
+
+font-size:35px;
+margin-bottom:15px;
+
+}
+
+.modal p{
+
+margin:12px 0;
+font-size:20px;
+
+}
+
+/*=========================
+    RESPONSIVE
+=========================*/
+
+@media(max-width:900px){
+
+.game-board{
+grid-template-columns:repeat(3,160px);
+}
+
+.card{
+width:160px;
+height:200px;
+}
+
+}
+
+@media(max-width:650px){
+
+.game-board{
+grid-template-columns:repeat(2,150px);
+gap:15px;
+}
+
+.card{
+width:150px;
+height:190px;
+}
+
+.back img{
+height:130px;
+}
+
+h1{
+font-size:34px;
+}
+
+.info{
+font-size:17px;
+padding:12px 18px;
+}
+
+button{
+width:100%;
+}
+
+}
